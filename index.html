@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresnel Pantograph — 2D Lighthouse Resource Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- ==================== MAIN MENU ==================== -->
+    <section id="main-menu" class="screen active" aria-label="Main Menu">
+      <div class="lighthouse-card menu-card">
+        <div class="beacon-emblem">
+          <span class="beacon-icon">☀</span>
+          <span class="beacon-tag">COASTAL OPTICS • STATION 1678</span>
+        </div>
+
+        <h1 class="game-title">FRESNEL PANTOGRAPH</h1>
+        <p class="game-subtitle">
+          Beacon-Prism Linkage &amp; Scale-Driven Blueprint Projection
+        </p>
+
+        <div class="menu-buttons">
+          <button id="btn-play" class="btn btn-primary">
+            <span>▶</span> Play Game
+          </button>
+          <button id="btn-levels" class="btn">
+            <span>❖</span> Level Selection
+          </button>
+          <button id="btn-instructions" class="btn">
+            <span>📐</span> Instructions
+          </button>
+          <button id="btn-settings" class="btn">
+            <span>⚙</span> Settings
+          </button>
+          <button id="btn-sound-toggle" class="btn">
+            <span>🔊</span> Sound: <span id="menu-sound-label">ON</span>
+          </button>
+          <button id="btn-credits" class="btn">
+            <span>⚓</span> Credits
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <span id="menu-progress-text">Unlocked: Level 1 / 15</span>
+          <span>•</span>
+          <span>Hard Resource Management</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION ==================== -->
+    <section id="level-select-screen" class="screen" aria-label="Level Selection">
+      <div class="lighthouse-card modal-card wide-card">
+        <div class="panel-header">
+          <h2>Lighthouse Stations (1–15)</h2>
+          <button id="btn-levels-back" class="btn btn-small">← Back</button>
+        </div>
+        <p class="panel-desc">
+          Select an unlocked coastal lighthouse station. Higher stations introduce multi-node linkages, 3-second trailing shadows, and sea-fog refraction.
+        </p>
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INSTRUCTIONS ==================== -->
+    <section id="instructions-screen" class="screen" aria-label="Instructions">
+      <div class="lighthouse-card modal-card">
+        <div class="panel-header">
+          <h2>Pantograph Field Manual</h2>
+          <button id="btn-instructions-back" class="btn btn-small">← Back</button>
+        </div>
+        <div class="manual-grid">
+          <div class="manual-block">
+            <h3>Core Objective</h3>
+            <p>
+              Operate the mechanical pantograph connecting the <strong>Miniature Blueprint</strong> (left)
+              to the <strong>Giant Drawing Wall</strong> (right). Match the target scale ratio, align
+              with beacon-prism assemblies, and trace all blueprint vertices before energy or time runs out.
+            </p>
+            <h3>Hazards &amp; Resources</h3>
+            <ul>
+              <li><strong>Mechanical Energy:</strong> Drains when moving, scaling, or tracing off-alignment.</li>
+              <li><strong>3s Trailing Shadow:</strong> Retraces your exact path 3 seconds behind you—never cross it!</li>
+              <li><strong>Sea-Fog Refraction:</strong> Distorts beam projection and lowers accuracy unless calibrated with <code>E</code>.</li>
+            </ul>
+          </div>
+          <div class="manual-block">
+            <h3>Controls</h3>
+            <ul class="key-list">
+              <li><kbd>WASD</kbd> Move pantograph control point</li>
+              <li><kbd>↑</kbd> / <kbd>↓</kbd> Adjust scale ratio</li>
+              <li><kbd>←</kbd> / <kbd>→</kbd> Adjust horizontal linkage offset</li>
+              <li><kbd>Space</kbd> Hold to trace / draw on wall</li>
+              <li><kbd>E</kbd> Calibrate Beacon-Prism assembly</li>
+              <li><kbd>Q</kbd> Switch pantograph control mode</li>
+              <li><kbd>Mouse</kbd> Drag linkage nodes, click blueprint/wall, or use slider</li>
+              <li><kbd>P</kbd> Pause &nbsp;|&nbsp; <kbd>R</kbd> Restart &nbsp;|&nbsp; <kbd>Esc</kbd> Menu</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <section id="settings-screen" class="screen" aria-label="Settings">
+      <div class="lighthouse-card modal-card compact-card">
+        <div class="panel-header">
+          <h2>Station Settings</h2>
+          <button id="btn-settings-back" class="btn btn-small">← Back</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Sound Effects</span>
+            <input type="checkbox" id="setting-sound" checked />
+          </label>
+          <label class="setting-row">
+            <span>Show Projection Guides</span>
+            <input type="checkbox" id="setting-guides" checked />
+          </label>
+          <label class="setting-row">
+            <span>Screen Shake on Hazard</span>
+            <input type="checkbox" id="setting-shake" checked />
+          </label>
+          <div class="setting-row">
+            <span>Reset Campaign Progress</span>
+            <button id="btn-reset-progress" class="btn btn-danger btn-small">Reset Saves</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CREDITS ==================== -->
+    <section id="credits-screen" class="screen" aria-label="Credits">
+      <div class="lighthouse-card modal-card compact-card">
+        <div class="panel-header">
+          <h2>Credits</h2>
+          <button id="btn-credits-back" class="btn btn-small">← Back</button>
+        </div>
+        <div class="credits-body">
+          <p><strong>FRESNEL PANTOGRAPH</strong></p>
+          <p>G1678 — 2D Coastal Lighthouse Resource Management</p>
+          <p>Built with HTML5 Canvas, CSS3, Vanilla JavaScript &amp; Web Audio API.</p>
+          <p class="credits-quote">"Precision optics across turbulent coastal fog."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="game-screen" class="screen" aria-label="Gameplay">
+      <header id="hud-bar">
+        <div class="hud-group">
+          <div class="hud-pill">
+            <span class="hud-label">STATION</span>
+            <span id="hud-level" class="hud-value">1 / 15</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">TIME</span>
+            <span id="hud-time" class="hud-value">01:30</span>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span>MECH ENERGY</span>
+              <span id="hud-energy-pct">100%</span>
+            </div>
+            <div class="gauge-track">
+              <div id="hud-energy-fill" class="gauge-fill cyan" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span>PRECISION</span>
+              <span id="hud-precision-pct">100%</span>
+            </div>
+            <div class="gauge-track">
+              <div id="hud-precision-fill" class="gauge-fill gold" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-pill">
+            <span class="hud-label">SCALE</span>
+            <span id="hud-scale" class="hud-value">2.0x</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">LINKAGE</span>
+            <span id="hud-linkage" class="hud-value">ALIGNED</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">BLUEPRINT</span>
+            <span id="hud-completion" class="hud-value">0%</span>
+          </div>
+          <div id="hud-fog-pill" class="hud-pill">
+            <span class="hud-label">SEA-FOG</span>
+            <span id="hud-fog" class="hud-value">CLEAR</span>
+          </div>
+          <div id="hud-shadow-pill" class="hud-pill">
+            <span class="hud-label">SHADOW (3s)</span>
+            <span id="hud-shadow" class="hud-value">NONE</span>
+          </div>
+          <button id="btn-hud-pause" class="btn btn-small">⏸ Pause</button>
+        </div>
+      </header>
+
+      <main id="canvas-stage">
+        <canvas id="gameCanvas" width="1160" height="640"></canvas>
+
+        <div id="level-banner" class="level-banner hidden">
+          <div id="banner-title" class="banner-title">Level 1 — First Projection</div>
+          <div id="banner-hint" class="banner-hint">Move with WASD, adjust Scale, and hold Space to trace!</div>
+        </div>
+
+        <div id="onscreen-controls" aria-label="Pantograph Controls">
+          <label class="scale-slider-wrap" title="Adjust Pantograph Scale Ratio">
+            <span>SCALE: <strong id="slider-scale-val">2.0x</strong></span>
+            <input type="range" id="scale-slider" min="1.2" max="3.4" step="0.1" value="2.0" />
+          </label>
+          <button id="btn-action-trace" class="action-btn cyan-btn" title="Hold to Trace (Space)">
+            <span>✒</span> Trace
+          </button>
+          <button id="btn-action-beacon" class="action-btn gold-btn" title="Calibrate Beacon-Prism (E)">
+            <span>☀</span> Beacon (E)
+          </button>
+          <button id="btn-action-mode" class="action-btn" title="Switch Control Mode (Q)">
+            <span>⚙</span> <span id="hud-mode-label">Trace</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== OVERLAY MODALS ==================== -->
+    <div id="overlay-backdrop" class="overlay-backdrop hidden">
+      <div id="modal-pause" class="lighthouse-card overlay-card hidden">
+        <h2>Station Paused</h2>
+        <p id="pause-level-name">Level 1 — First Projection</p>
+        <div class="overlay-actions">
+          <button id="btn-resume" class="btn btn-primary">Resume (P)</button>
+          <button id="btn-pause-restart" class="btn">Restart (R)</button>
+          <button id="btn-pause-menu" class="btn">Main Menu (Esc)</button>
+        </div>
+      </div>
+
+      <div id="modal-gameover" class="lighthouse-card overlay-card hidden">
+        <h2 class="danger-title">GAME OVER</h2>
+        <p id="gameover-reason" class="reason-text">Mechanical energy depleted.</p>
+        <div class="stats-summary">
+          <div><span>Station</span><strong id="go-level">1 / 15</strong></div>
+          <div><span>Final Score</span><strong id="go-score">0</strong></div>
+          <div><span>Completion</span><strong id="go-comp">0%</strong></div>
+        </div>
+        <div class="overlay-actions">
+          <button id="btn-retry" class="btn btn-primary">Retry Level (R)</button>
+          <button id="btn-go-menu" class="btn">Main Menu</button>
+        </div>
+      </div>
+
+      <div id="modal-levelcomplete" class="lighthouse-card overlay-card hidden">
+        <h2 class="gold-title">LEVEL COMPLETED</h2>
+        <p id="lc-level-title">Level 1 — First Projection</p>
+        <div class="stats-summary">
+          <div><span>Accuracy</span><strong id="lc-accuracy">100%</strong></div>
+          <div><span>Completion</span><strong id="lc-completion">100%</strong></div>
+          <div><span>Energy Left</span><strong id="lc-energy">80%</strong></div>
+        </div>
+        <div class="overlay-actions">
+          <button id="btn-next-level" class="btn btn-primary">Next Level ▶</button>
+          <button id="btn-replay-level" class="btn">Replay</button>
+          <button id="btn-lc-menu" class="btn">Main Menu</button>
+        </div>
+      </div>
+
+      <div id="modal-victory" class="lighthouse-card overlay-card victory-card hidden">
+        <canvas id="victoryCanvas" width="600" height="190"></canvas>
+        <div class="victory-content">
+          <h2 class="gold-title">FRESNEL MASTER</h2>
+          <p class="victory-sub">All 15 Coastal Lighthouse Stations Calibrated &amp; Projected!</p>
+          <div class="stats-summary">
+            <div><span>Stations Cleared</span><strong>15 / 15</strong></div>
+            <div><span>Final Score</span><strong id="vic-score">0</strong></div>
+            <div><span>Campaign Total</span><strong id="vic-total">0</strong></div>
+          </div>
+          <div class="overlay-actions">
+            <button id="btn-vic-replay" class="btn btn-primary">Replay Station 15</button>
+            <button id="btn-vic-menu" class="btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/pantograph.js"></script>
+  <script src="js/hazards.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
